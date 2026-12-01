@@ -247,3 +247,26 @@ print("Área menor ou igual a zero:",
 
 print("IDH fora do intervalo de 0 a 1:",
       (~df_excel["IDH"].between(0, 1)).sum())
+print("\nConferência das colunas para carga no SQL Server:")
+
+print(df_excel.columns.tolist())
+
+print("\nQuantidade de registros preparados para carga:")
+print(len(df_excel))
+
+print("\nComparação entre Excel e SQL Server:")
+
+paises_excel = set(df_excel["Pais"])
+
+paises_sql = set(df["Pais"])
+
+print("\nPaíses que estão no Excel, mas não estão no SQL Server:")
+print(paises_excel - paises_sql)
+
+print("\nPaíses que estão no SQL Server, mas não estão no Excel:")
+print(paises_sql - paises_excel)
+
+print("\nTotal de países no Excel:", len(paises_excel))
+print("Total de países no SQL Server:", len(paises_sql))
+
+py teste_conexao.py

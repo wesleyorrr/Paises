@@ -1,4 +1,4 @@
--- banco de dados
+[-- banco de dados
 IF DB_ID('Projeto_Paises') IS NULL
 BEGIN
 CREATE DATABASE Projeto_Paises;
