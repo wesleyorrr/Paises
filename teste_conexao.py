@@ -268,5 +268,3 @@ print(paises_sql - paises_excel)
 
 print("\nTotal de países no Excel:", len(paises_excel))
 print("Total de países no SQL Server:", len(paises_sql))
-
-py teste_conexao.py
