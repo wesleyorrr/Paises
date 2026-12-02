@@ -18,14 +18,22 @@ engine = create_engine(
     f"mssql+pyodbc:///?odbc_connect={parametros}"
 )
 
+
+
 query = """
 SELECT
-    Pais,
-    Continente,
-    Populacao_Milhoes,
-    PIB_Trilhoes,
-    IDH
-FROM VW_Analise_Paises
+    P.Pais,
+    C.Nome AS Continente,
+    P.Populacao_Milhoes,
+    P.PIB_Trilhoes,
+    P.Area_Km2,
+    P.Expectativa_Vida,
+    P.IDH,
+    P.Moeda,
+    P.Capital
+FROM Paises AS P
+INNER JOIN Continentes AS C
+    ON P.ContinenteId = C.Id
 """
 
 with engine.connect() as conexao:
@@ -268,3 +276,25 @@ print(paises_sql - paises_excel)
 
 print("\nTotal de países no Excel:", len(paises_excel))
 print("Total de países no SQL Server:", len(paises_sql))
+
+print("\nComparação dos valores entre Excel e SQL Server:")
+
+colunas = [
+    "Continente",
+    "Populacao_Milhoes",
+    "PIB_Trilhoes",
+    "IDH"
+]
+
+comparacao = df_excel[["Pais"] + colunas].merge(
+    df[["Pais"] + colunas],
+    on="Pais",
+    suffixes=("_Excel", "_SQL")
+)
+
+for coluna in colunas:
+    diferentes = comparacao[
+        comparacao[f"{coluna}_Excel"] != comparacao[f"{coluna}_SQL"]
+    ]
+
+    print(f"{coluna}: {len(diferentes)} divergências")
