@@ -298,3 +298,47 @@ for coluna in colunas:
     ]
 
     print(f"{coluna}: {len(diferentes)} divergências")
+    
+    
+print("\nComparação dos demais valores entre Excel e SQL Server:")
+
+colunas_restantes = [
+    "Area_Km2",
+    "Expectativa_Vida",
+    "Moeda",
+    "Capital"
+]
+
+comparacao_restante = df_excel[["Pais"] + colunas_restantes].merge(
+    df[["Pais"] + colunas_restantes],
+    on="Pais",
+    suffixes=("_Excel", "_SQL")
+)
+
+for coluna in colunas_restantes:
+    diferentes = comparacao_restante[
+        comparacao_restante[f"{coluna}_Excel"] !=
+        comparacao_restante[f"{coluna}_SQL"]
+    ]
+
+    print(f"{coluna}: {len(diferentes)} divergências")
+
+
+print("\nDetalhamento das divergências:")
+
+for coluna in colunas_restantes:
+    diferentes = comparacao_restante[
+        comparacao_restante[f"{coluna}_Excel"] !=
+        comparacao_restante[f"{coluna}_SQL"]
+    ]
+
+    if not diferentes.empty:
+        print(f"\nDivergências em {coluna}:")
+
+        print(diferentes[
+            [
+                "Pais",
+                f"{coluna}_Excel",
+                f"{coluna}_SQL"
+            ]
+        ].to_string(index=False))
