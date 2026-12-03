@@ -342,3 +342,14 @@ for coluna in colunas_restantes:
                 f"{coluna}_SQL"
             ]
         ].to_string(index=False))
+classificacao = {
+    "Area_Km2": "Possível arredondamento",
+    "Expectativa_Vida": "Divergência numérica",
+    "Moeda": "Padronização de texto",
+    "Capital": "Padronização de texto"
+}
+
+print("\nCLASSIFICAÇÃO DAS DIVERGÊNCIAS")
+
+for campo, tipo in classificacao.items():
+    print(f"{campo}: {tipo}")
