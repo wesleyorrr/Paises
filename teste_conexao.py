@@ -430,3 +430,8 @@ print(
         df_sql_padronizado["Capital"]
     )
 )
+
+with engine.connect() as conexao:
+    df_atualizado = pd.read_sql(query, conexao)
+
+print(df_atualizado[["Pais", "Moeda", "Capital"]].to_string(index=False))
