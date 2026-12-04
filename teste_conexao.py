@@ -353,3 +353,80 @@ print("\nCLASSIFICAÇÃO DAS DIVERGÊNCIAS")
 
 for campo, tipo in classificacao.items():
     print(f"{campo}: {tipo}")
+    
+    classificacao = {
+    "Area_Km2": "Possível arredondamento",
+    "Expectativa_Vida": "Divergência numérica",
+    "Moeda": "Padronização de texto",
+    "Capital": "Padronização de texto"
+}
+
+print("\nCLASSIFICAÇÃO DAS DIVERGÊNCIAS")
+
+for campo, tipo in classificacao.items():
+    print(f"{campo}: {tipo}")
+    
+    classificacao = {
+    "Area_Km2": "Possível arredondamento",
+    "Expectativa_Vida": "Divergência numérica",
+    "Moeda": "Padronização de texto",
+    "Capital": "Padronização de texto"
+}
+
+print("\nCLASSIFICAÇÃO DAS DIVERGÊNCIAS")
+
+for campo, tipo in classificacao.items():
+    print(f"{campo}: {tipo}")
+    
+    # Criar uma cópia dos dados do SQL Server
+df_sql_padronizado = df.copy()
+
+# Padronizar as moedas por país
+moedas = {
+    "Brasil": "Real (BRL)",
+    "Estados Unidos": "Dólar (USD)",
+    "China": "Yuan (CNY)",
+    "Índia": "Rúpia (INR)",
+    "Alemanha": "Euro (EUR)",
+    "Japão": "Iene (JPY)",
+    "França": "Euro (EUR)",
+    "Canadá": "Dólar canadense (CAD)",
+    "Austrália": "Dólar australiano (AUD)",
+    "África do Sul": "Rand (ZAR)"
+}
+
+# Padronizar as capitais
+capitais = {
+    "Estados Unidos": "Washington, D.C."
+}
+
+df_sql_padronizado["Moeda"] = (
+    df_sql_padronizado["Pais"].map(moedas)
+)
+
+df_sql_padronizado.loc[
+    df_sql_padronizado["Pais"] == "Estados Unidos",
+    "Capital"
+] = "Washington, D.C."
+
+# Conferir os resultados
+print("\nMOEDAS E CAPITAIS PADRONIZADOS:")
+print(
+    df_sql_padronizado[
+        ["Pais", "Moeda", "Capital"]
+    ].to_string(index=False)
+)
+
+print("\nVALIDAÇÃO DAS MOEDAS:")
+print(
+    df_excel["Moeda"].equals(
+        df_sql_padronizado["Moeda"]
+    )
+)
+
+print("\nVALIDAÇÃO DAS CAPITAIS:")
+print(
+    df_excel["Capital"].equals(
+        df_sql_padronizado["Capital"]
+    )
+)
