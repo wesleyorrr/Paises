@@ -1,17 +1,37 @@
-### Diagnóstico de qualidade dos dados — Projeto Países
+# Diagnóstico de Qualidade dos Dados — Projeto Países
 
-**Origem:** comparação entre a planilha Excel (aba Bases) e a tabela Paises do SQL Server.
+## 1. Objetivo
 
-**Resultado:**
-- Área: 10 divergências.
-- Expectativa de vida: 3 divergências.
-- Moeda: 10 divergências.
-- Capital: 1 divergência.
+Verificar a consistência das informações do Projeto Países por meio da comparação entre os dados da planilha Excel (aba `Bases`) e os registros armazenados na tabela `Paises`, no SQL Server.
 
-**Observações:**
-- As diferenças de área podem estar relacionadas ao arredondamento dos valores.
-- As diferenças de expectativa de vida precisam de validação da fonte e do ano de referência.
-- As moedas apresentam diferenças de padronização, pois o Excel contém códigos monetários.
-- A capital dos Estados Unidos apresenta diferença de descrição.
+## 2. Resultados da comparação
 
-**Decisão:** não realizar alterações nos dados antes da investigação e definição dos critérios de padronização.
+Durante a validação, foram identificadas diferenças nos seguintes campos:
+
+| Campo | Divergências identificadas |
+|---|---:|
+| Área (km²) | 10 |
+| Expectativa de vida | 3 |
+| Moeda | 10 |
+| Capital | 1 |
+
+## 3. Análise das divergências
+
+- **Área (km²):** foram identificadas diferenças que podem estar relacionadas ao nível de precisão ou arredondamento dos valores.
+- **Expectativa de vida:** as divergências exigem consulta às fontes originais e verificação dos respectivos anos de referência.
+- **Moeda:** foram observadas diferenças de padronização entre as representações utilizadas nas duas bases.
+- **Capital:** foi identificada uma diferença na descrição da capital dos Estados Unidos.
+
+## 4. Decisão técnica
+
+As divergências foram registradas e analisadas antes de qualquer alteração nos dados.
+
+Não foram realizadas correções numéricas sem comprovação por fontes confiáveis. As padronizações foram limitadas aos campos em que foi possível realizar ajustes seguros, preservando a integridade das informações.
+
+## 5. Conclusão
+
+A comparação entre Excel e SQL Server permitiu identificar inconsistências e avaliar a qualidade dos dados antes de sua utilização nas etapas de análise.
+
+Esse processo reforça a importância da validação, da padronização e da rastreabilidade das informações em projetos de análise de dados.
+
+**Tecnologias utilizadas:** Microsoft Excel, Python, Pandas e SQL Server.
